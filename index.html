@@ -3,89 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>shortener. — url shortener</title>
+  <title>file drop. — p2p transfer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 </head>
 <body>
-
-<!-- NAV -->
 <nav>
-  <a href="/" class="nav-logo">shortener.</a>
+  <a href="/" class="nav-logo">file drop.</a>
   <div class="nav-right">
     <a href="https://neonal.my.id" class="nav-back">← kembali ke personal site</a>
     <button class="sky-toggle" id="sky-toggle" aria-label="toggle dark mode" title="tiup untuk gelap!">
       <span class="sky-scene">
         <span class="sky-sun">
           <span class="sun-core"></span>
-          <span class="sun-ray"></span>
-          <span class="sun-ray"></span>
-          <span class="sun-ray"></span>
-          <span class="sun-ray"></span>
-          <span class="sun-ray"></span>
-          <span class="sun-ray"></span>
+          <span class="sun-ray"></span><span class="sun-ray"></span><span class="sun-ray"></span>
+          <span class="sun-ray"></span><span class="sun-ray"></span><span class="sun-ray"></span>
         </span>
         <span class="sky-moon">🌙</span>
-        <span class="sky-star s1">·</span>
-        <span class="sky-star s2">·</span>
-        <span class="sky-star s3">·</span>
-        <span class="sky-star s4">·</span>
-        <span class="sky-star s5">·</span>
+        <span class="sky-star s1">·</span><span class="sky-star s2">·</span><span class="sky-star s3">·</span><span class="sky-star s4">·</span><span class="sky-star s5">·</span>
       </span>
     </button>
   </div>
 </nav>
-
-<!-- MAIN -->
 <main>
-
-  <!-- HERO -->
   <section id="home">
-    <p class="hero-eyebrow">url shortener</p>
-    <h1 class="hero-name">bikin link jadi<br>pendek <em>:)</em></h1>
+    <p class="hero-eyebrow">peer-to-peer transfer</p>
+    <h1 class="hero-name">kirim file raksasa<br><em>tanpa server</em></h1>
     <p class="hero-bio">
-      Tempel URL panjang, dapat link pendek. Boleh pakai alias sendiri, atau biarkan acak.
+      Kirim file bergiga-giga langsung antar browser secara real-time.
     </p>
   </section>
 
-  <!-- FORM -->
-  <section id="shorten-form-section">
+  <section id="connection-section">
     <div class="shorten-form">
-      <label for="url-input">URL panjang</label>
-      <input type="url" id="url-input" placeholder="https://contoh.com/link-yang-sangat-panjang-sekali" />
-
-      <label for="alias-input">Custom alias <span class="label-optional">(opsional)</span></label>
-      <input type="text" id="alias-input" placeholder="misal: promo-lebaran" maxlength="30" />
-
-      <button class="btn btn-primary" id="shorten-btn">pendekin →</button>
-      <p id="form-status"></p>
-
-      <div class="result-box" id="result-box" style="display:none;">
-        <p class="result-label">link pendek kamu:</p>
-        <div class="result-link-row">
-          <a href="#" id="result-link" target="_blank" rel="noopener noreferrer"></a>
-          <button class="btn btn-ghost btn-copy" id="copy-btn">salin</button>
+      <div class="result-link-row" style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--line);">
+        <div>
+          <label style="margin-top: 0;">ID Kamu</label>
+          <div id="my-id" style="font-size: 18px; font-weight: 500; color: var(--accent); font-family: var(--font-display);">Mendapatkan ID...</div>
         </div>
+        <button class="btn btn-ghost btn-copy" id="copy-id-btn">salin</button>
+      </div>
+
+      <label for="target-id-input">ID Teman <span class="label-optional">(tujuan transfer)</span></label>
+      <input type="text" id="target-id-input" placeholder="misal: neo-a1b2c" />
+
+      <div style="display: flex; align-items: center; gap: 15px; margin-top: 0.75rem;">
+        <button class="btn btn-primary" id="connect-btn" style="margin-top: 0;">koneksikan →</button>
+        <span id="connection-status" style="font-size: 13px; color: var(--ink-soft); font-weight: 500;">🔴 Offline</span>
       </div>
     </div>
   </section>
 
-  <!-- LIST -->
-  <section id="links-list-section">
-    <div class="section-label">semua link</div>
-    <div class="links-list" id="links-list">
-      <div class="links-loading">memuat daftar link...</div>
+  <section id="transfer-section">
+    <div class="section-label">area transfer</div>
+    <div class="drop-zone" id="drop-zone">
+      <p class="hero-bio" id="drop-text" style="margin: 0 auto; text-align: center;">Menunggu koneksi terhubung...</p>
+      <input type="file" id="file-input" style="display: none;">
     </div>
+    
+    <!-- Wadah Riwayat Progress Multi-File -->
+    <div id="transfers-container" style="margin-top: 15px; display: grid; gap: 10px;"></div>
   </section>
-
 </main>
-
 <footer>
   <p>dibuat dengan niat gabut &amp; sedikit kopi — <span>2026</span></p>
 </footer>
-
 <script src="script.js"></script>
 </body>
 </html>
